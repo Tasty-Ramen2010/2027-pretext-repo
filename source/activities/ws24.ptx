@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<worksheet xml:id="activity-ws24">
+  <title>24 Quadratic Forms (LN 2.2, 2.3)</title>
+
+  <introduction>
+    <p>
+      <alert>Poll Question</alert>
+    </p>
+
+    <p>
+      True or false: <m>Q(x,y)=8x^2+2y^2-8xy &lt; 0</m> for all <m>x</m> and <m>y</m>?
+    </p>
+
+    <p>
+      <term>Hint:</term> plot it in Desmos 3D! And: how does this exercise relate to symmetric matrices?
+    </p>
+
+    <paragraphs>
+      <title>Expressing Quadratic Forms in Terms of Symmetric Matrices</title>
+    </paragraphs>
+
+    <p>
+      <alert>Definition</alert>
+    </p>
+
+    <p>
+      A quadratic form is a function <m>Q:\mathbb{R}^n \to \mathbb{R}</m> given by
+    </p>
+
+    <me>
+      Q(\vec{x}) = \vec{x}^{T}A\vec{x} =
+      \begin{pmatrix}
+      x_1 &amp; x_2 &amp; \dots &amp; x_n
+      \end{pmatrix}
+      \begin{pmatrix}
+      a_{11} &amp; a_{12} &amp; \dots &amp; a_{1n} \\
+      a_{12} &amp; a_{22} &amp; \dots &amp; a_{2n} \\
+      \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+      a_{1n} &amp; a_{2n} &amp; \dots &amp; a_{nn}
+      \end{pmatrix}
+      \begin{pmatrix}
+      x_1 \\
+      x_2 \\
+      \vdots \\
+      x_n
+      \end{pmatrix}
+    </me>
+
+    <p>
+      Matrix <m>A</m> is <m>n \times n</m> and symmetric, and <m>Q(\vec{x})</m> is a vector in <m>\mathbb{R}^n</m>.
+    </p>
+
+    <p>
+      Example: express <m>Q=3x_1^2+x_2^2+8x_3^2+4x_1x_2-6x_2x_3</m> in the form <m>Q=x^TAx</m>.
+    </p>
+
+    <paragraphs>
+      <title>24.2 The Principles Axes Theorem</title>
+    </paragraphs>
+
+    <p>
+      <alert>Theorem</alert>
+    </p>
+
+    <p>
+      <m>\quad</m> If <m>A</m> is a symmetric matrix then there exists an orthogonal change of variable <m>\vec{x} = P\vec{y}</m> that transforms <m>\vec{x}^T</m> to <m>\vec{y}^T D\vec{y}</m> with no cross-product terms.
+    </p>
+
+    <p><term>Proof in the lecture videos/textbook</term></p>
+
+    <p>
+      <alert>24.2.1 Example</alert>
+    </p>
+
+    <p>
+      Consider <m>Q = x^2 + y^2 + 2kxy</m> where <m>k \in \mathbb{R}</m>.
+    </p>
+
+    <p>
+      <m>\quad</m> Make a change of variable that transforms the quadratic form into another quadratic that has no cross-product terms.
+    </p>
+
+    <p>
+      <m>\quad</m> For what values of <m>k</m> will <m>Q</m> satisfy <m>Q \geq 0</m> for any <m>x</m> and <m>y</m>?
+    </p>
+
+    <p>
+      <term>Tip: it may help to plot the surfaces in Desmos 3D to see what the surface looks like as you change value of <m>k</m>.</term>
+    </p>
+
+    <paragraphs>
+      <title>24.3 Classifying Quadratic Structures</title>
+    </paragraphs>
+
+    <p>
+      Our goal: <em>solve optimization problems with quadratic functions</em>.
+    </p>
+
+    <p>
+      Take for example the surface:
+    </p>
+
+    <me>
+      Q = x^2 + y^2 = \vec{x}^T \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} \vec{x}
+    </me>
+
+    <p>
+      If we set <m>Q</m> to be constant, <m>Q = k^2</m>, we obtain the equation of a circle whose radius is <m>k^2</m>.
+    </p>
+
+    <me>
+      k^2 = x^2 + y^2
+    </me>
+
+    <figure xml:id="quadratic-surface-figure" width="70%">
+      <image source="quadratic-surface.png" width="70%"/>
+    </figure>
+
+    <p>
+      The surface above has a unique minimum at the origin. What about other surfaces?
+    </p>
+
+    <p>
+      <alert>Definition</alert>
+    </p>
+
+    <p>
+      A quadratic form <m>Q(\vec{x}) = \vec{x}^TA\vec{x}</m> is called
+    </p>
+    <ul>
+      <li><p>positive definite if <m>Q(\vec{x}) &gt; 0</m> for all <m>\vec{x} \neq 0</m></p></li>
+      <li><p>negative definite if <m>Q(\vec{x}) &lt; 0</m> for all <m>\vec{x} \neq 0</m></p></li>
+      <li>
+        <p>
+          positive semidefinite if <m>Q(\vec{x}) \geq 0</m> for all <m>\vec{x}</m>
+        </p>
+      </li>
+      <li>
+        <p>
+          negative semidefinite if <m>Q(\vec{x}) \leq 0</m> for all <m>\vec{x}</m>
+        </p>
+      </li>
+      <li><p>indefinite when at least one eigenvalue is negative and one is positive.</p></li>
+    </ul>
+
+    <p>
+      <alert>Theorem</alert>
+    </p>
+
+    <p>
+      If <m>A</m> is a symmetric matrix with eigenvalues <m>\lambda_i</m>, then <m>Q = \vec{x}^T A \vec{x}</m> is
+    </p>
+    <ul>
+      <li><p>positive definite when all eigenvalues are positive.</p></li>
+      <li><p>negative definite when all eigenvalues are negative.</p></li>
+      <li><p>indefinite when at least one eigenvalue is negative and one is positive.</p></li>
+    </ul>
+
+    <p>
+      <alert>24.3.1 Example</alert>
+    </p>
+
+    <p>
+      Assume <m>\vec{x} \in \mathbb{R}^3</m>. Construct the matrix of the quadratic form, and classify the quadratic form.
+    </p>
+
+    <me>
+      Q = 4^2_3 - 2x_1x_2
+    </me>
+
+  </introduction>
+</worksheet>
